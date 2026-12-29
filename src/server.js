@@ -6,7 +6,7 @@ const requireAuth = require("./middleware/auth.middleware");
 
 const app = express();
 
-app.use(cors({ origin: "http://localhost:3000", credentials: true }));
+app.use(cors({ origin: (process.env.CORS_ORIGINS || "http://localhost:3000").split(","), credentials: true }));
 app.use(express.json());
 app.use(cookieParser());
 
